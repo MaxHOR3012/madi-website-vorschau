@@ -22,7 +22,8 @@
   --font-display:'Instrument Serif',Georgia,serif;
   --font-label:'Barlow Condensed',Impact,sans-serif;
   --font-body:'Instrument Sans',system-ui,sans-serif;
-  --pad:clamp(1.25rem,5vw,5.5rem);
+  /* side gutter; on wide screens it grows so content stays within ~76rem */
+  --pad:max(clamp(1.25rem,5vw,5.5rem),calc((100vw - 76rem) / 2));
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -316,6 +317,53 @@ footer a:hover{color:var(--paper)}
   .nav ul{gap:1rem}
   .nav li:not(:last-child){display:none}
 }
+
+/* ---------- desktop: calmer, tighter, photo beside the text ---------- */
+@media(min-width:901px){
+  .how,.services,.about,.facts,.schedule,.formats,.booking{padding-top:clamp(3rem,5vw,4.75rem);padding-bottom:clamp(3rem,5vw,4.75rem)}
+
+  .hero{
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    min-height:min(calc(100svh - 5.5rem),44rem);
+    background:var(--paper);color:var(--ink);border-bottom:1px solid var(--rule);
+  }
+  .hero::after{display:none}
+  .hero__bg,.hero__ph{position:relative;inset:auto;z-index:0;grid-column:2;grid-row:1 / -1;height:100%}
+  .hero__mark{
+    grid-column:1;font-size:clamp(5.5rem,9.5vw,9rem);line-height:.85;letter-spacing:.08em;
+    padding:clamp(2.5rem,5vw,4rem) 3rem 0 var(--pad);margin-left:0;
+  }
+  .hero__mark span{color:var(--muted);letter-spacing:.42em;padding-left:.15em}
+  .hero > div:empty{grid-column:1}
+  .hero__foot{grid-column:1;grid-template-columns:1fr;gap:1.25rem;padding:0 3rem clamp(2.5rem,4vw,3.5rem) var(--pad)}
+  .hero .label{color:var(--muted)}
+  .hero h2{font-size:clamp(2.2rem,3.4vw,3.4rem)}
+  .hero h2 em{color:var(--bronze)}
+  .hero__lede{color:#3B3935}
+  .hero__cta{border-bottom-color:var(--ink);margin-top:1.25rem}
+
+  .services__head{display:block;margin-bottom:2.5rem}
+  .services__head h2{margin-top:1rem;max-width:none}
+  .svc-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}
+  .svc{grid-template-columns:3rem 1fr;row-gap:.75rem;border-top:0;border-bottom:1px solid var(--rule);padding:2.25rem 2.5rem 2.25rem 0}
+  .svc:nth-child(even){border-left:1px solid var(--rule);padding:2.25rem 0 2.25rem 2.5rem}
+  .svc__meta{grid-column:2;padding-top:0}
+  .svc h3{font-size:clamp(1.9rem,2.8vw,2.5rem)}
+
+  .about h2,.booking h2{font-size:clamp(2.5rem,4.5vw,4rem)}
+  .about__portrait{min-height:30rem}
+
+  .facts__head{display:block;text-align:center;margin-bottom:2.5rem}
+  .facts h2{margin-top:1rem}
+  .facts ol{max-width:64rem;margin:0 auto}
+
+  .formats > h2{margin-bottom:2.5rem}
+  .format{padding-top:2rem;padding-bottom:2rem}
+  .format h3{font-size:clamp(2.75rem,4.5vw,4.25rem)}
+
+  .claim__type{font-size:clamp(4rem,9vw,8.5rem)}
+  .insta__handle{font-size:clamp(2.4rem,5.5vw,5rem)}
+}
 </style>
 </head>
 <body>
@@ -404,41 +452,43 @@ footer a:hover{color:var(--paper)}
     <h2>Gibt es hier zufällig<br>auch <em>vier</em> Angebote.</h2>
   </div>
 
-  <article class="svc reveal">
-    <p class="svc__num">01</p>
-    <h3>Private<br>Physiotherapie</h3>
-    <div class="svc__meta">
-      <p>Befund, manuelle Therapie und ein Trainingsplan, der zu deinem Alltag passt. Als Privatpraxis brauche ich kein Rezept von dir — du bekommst einen Termin, wenn du ihn brauchst.</p>
-      <div class="svc__tags"><span>60 Min</span><span>Selbstzahler &amp; Privat</span><span>Ohne Rezept</span></div>
-    </div>
-  </article>
+  <div class="svc-grid">
+    <article class="svc reveal">
+      <p class="svc__num">01</p>
+      <h3>Private<br>Physiotherapie</h3>
+      <div class="svc__meta">
+        <p>Befund, manuelle Therapie und ein Trainingsplan, der zu deinem Alltag passt. Als Privatpraxis brauche ich kein Rezept von dir — du bekommst einen Termin, wenn du ihn brauchst.</p>
+        <div class="svc__tags"><span>60 Min</span><span>Selbstzahler &amp; Privat</span><span>Ohne Rezept</span></div>
+      </div>
+    </article>
 
-  <article class="svc reveal">
-    <p class="svc__num">02</p>
-    <h3>Personal<br>Training</h3>
-    <div class="svc__meta">
-      <p>Functional Training oder Pilates, eins zu eins. Wir bauen Kraft dort auf, wo dein Körper sie wirklich braucht — messbar, nicht nach Gefühl.</p>
-      <div class="svc__tags"><span>Functional</span><span>Pilates</span><span>1:1</span></div>
-    </div>
-  </article>
+    <article class="svc reveal">
+      <p class="svc__num">02</p>
+      <h3>Personal<br>Training</h3>
+      <div class="svc__meta">
+        <p>Functional Training oder Pilates, eins zu eins. Wir bauen Kraft dort auf, wo dein Körper sie wirklich braucht — messbar, nicht nach Gefühl.</p>
+        <div class="svc__tags"><span>Functional</span><span>Pilates</span><span>1:1</span></div>
+      </div>
+    </article>
 
-  <article class="svc reveal">
-    <p class="svc__num">03</p>
-    <h3>Sweaty<br>Fitness Classes</h3>
-    <div class="svc__meta">
-      <p>Kleine Gruppen, ehrliches Schwitzen. Kein Spiegelsaal, keine Bro-Atmosphäre — nur Menschen, die nach der Stunde besser drauf sind als davor.</p>
-      <div class="svc__tags"><span>Kleingruppe</span><span>45 Min</span></div>
-    </div>
-  </article>
+    <article class="svc reveal">
+      <p class="svc__num">03</p>
+      <h3>Sweaty<br>Fitness Classes</h3>
+      <div class="svc__meta">
+        <p>Kleine Gruppen, ehrliches Schwitzen. Kein Spiegelsaal, keine Bro-Atmosphäre — nur Menschen, die nach der Stunde besser drauf sind als davor.</p>
+        <div class="svc__tags"><span>Kleingruppe</span><span>45 Min</span></div>
+      </div>
+    </article>
 
-  <article class="svc reveal">
-    <p class="svc__num">04</p>
-    <h3>Mama &amp;<br>Baby Fitness</h3>
-    <div class="svc__meta">
-      <p>Rückbildung und Kraft, mit Baby auf der Matte. Ich bin selbst dreifache Mama — wenn zwischendurch gestillt oder getröstet wird, ist das hier völlig normal.</p>
-      <div class="svc__tags"><span>Baby willkommen</span><span>Rückbildung</span></div>
-    </div>
-  </article>
+    <article class="svc reveal">
+      <p class="svc__num">04</p>
+      <h3>Mama &amp;<br>Baby Fitness</h3>
+      <div class="svc__meta">
+        <p>Rückbildung und Kraft, mit Baby auf der Matte. Ich bin selbst dreifache Mama — wenn zwischendurch gestillt oder getröstet wird, ist das hier völlig normal.</p>
+        <div class="svc__tags"><span>Baby willkommen</span><span>Rückbildung</span></div>
+      </div>
+    </article>
+  </div>
 </section>
 
 <section class="about" id="madi">
