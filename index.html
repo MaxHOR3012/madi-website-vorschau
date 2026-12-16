@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Vorschau: vor dem Livegang entfernen -->
+<meta name="robots" content="noindex, nofollow">
+<title>MADI — Fitness &amp; Physiotherapie</title>
+<meta name="description" content="Private Physiotherapie, Personaltraining und Kurse. Kleines Studio, eine Therapeutin, dein Tempo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow+Condensed:wght@300;400;500&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0A0A;
+  --paper:#F3EEE7;      /* warm, like the studio walls */
+  --sand:#E6DCCD;       /* second surface, from the floor + wood */
+  --paper-pure:#FFFFFF;
+  --bronze:#7A5737;     /* one accent: the gym rings, dark enough for small text */
+  --muted:#6E665C;
+  --rule:#D9CFC1;
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-label:'Barlow Condensed',Impact,sans-serif;
+  --font-body:'Instrument Sans',system-ui,sans-serif;
+  --pad:clamp(1.25rem,5vw,5.5rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:6rem}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--font-body);font-size:clamp(1rem,.95rem + .2vw,1.075rem);
+  line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+a{color:inherit}
+h2 em,h3 em{font-style:italic;color:var(--bronze)}
+
+/* editorial label */
+.label{
+  font-family:var(--font-label);text-transform:uppercase;
+  font-size:.72rem;letter-spacing:.24em;font-weight:500;color:var(--muted);
+}
+
+/* ---------- nav ---------- */
+.nav{
+  display:flex;justify-content:space-between;align-items:center;gap:2rem;
+  padding:1.1rem var(--pad);border-bottom:1px solid var(--rule);
+  position:sticky;top:0;background:var(--paper);z-index:50;
+}
+.wordmark{
+  font-family:var(--font-display);font-size:clamp(2.1rem,3.4vw,2.9rem);line-height:1;
+  letter-spacing:.22em;text-decoration:none;display:inline-block;
+}
+.wordmark span{display:block;white-space:nowrap;font-family:var(--font-label);font-size:.62rem;letter-spacing:.32em;color:var(--muted);margin-top:.35rem}
+.nav ul{display:flex;gap:clamp(1rem,2.5vw,2.5rem);list-style:none;align-items:center}
+.nav a:not(.wordmark){
+  font-family:var(--font-label);text-transform:uppercase;font-size:.85rem;
+  letter-spacing:.18em;text-decoration:none;padding-bottom:2px;
+  background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat;
+  transition:background-size .35s ease;
+}
+.nav a:not(.wordmark):hover{background-size:100% 1px}
+.nav .nav__book{white-space:nowrap;border:1px solid var(--ink);padding:.55rem 1.1rem;background:none;transition:background-color .3s ease,color .3s ease}
+.nav .nav__book:hover{background:var(--ink);color:var(--paper)}
+
+/* ---------- hero: the name, huge, over the studio ---------- */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:calc(100svh - 5.5rem);
+  display:grid;grid-template-rows:auto 1fr auto;
+  background:var(--ink);color:var(--paper);
+}
+.hero__ph{position:absolute;inset:0;z-index:-2;justify-content:flex-start;align-items:flex-end;text-align:right}
+.hero__bg{
+  position:absolute;inset:0;z-index:-2;width:100%;height:100%;
+  object-fit:cover;object-position:var(--focus,50% 40%);
+}
+.hero::after{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.15) 38%,rgba(10,10,10,.25) 55%,rgba(10,10,10,.88) 100%);
+}
+.hero__mark{
+  font-family:var(--font-display);font-weight:400;
+  /* fills the width: MADI is ~2.15em wide */
+  font-size:min(calc((100vw - 2 * var(--pad)) / 2.15),58svh);line-height:.78;letter-spacing:.06em;
+  padding:clamp(1.5rem,3vw,2.5rem) var(--pad) 0;margin-left:-.04em;
+  white-space:nowrap;
+}
+.hero__mark span{
+  display:block;font-family:var(--font-label);font-size:clamp(.75rem,1.15vw,1.05rem);
+  letter-spacing:.5em;line-height:1;margin-top:clamp(1rem,2vw,1.75rem);padding-left:.3em;color:#E3DBCF;
+}
+.hero__foot{
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(2rem,5vw,5rem);
+  align-items:end;padding:0 var(--pad) clamp(2.5rem,5vw,4rem);
+}
+.hero .label{color:#CFC6B9}
+.hero h2{
+  font-family:var(--font-display);font-weight:400;
+  font-size:clamp(2.4rem,5.2vw,5.25rem);line-height:.96;letter-spacing:-.02em;margin-top:1.1rem;
+}
+.hero h2 em{color:inherit}
+.hero__lede{max-width:40ch;font-size:1.05rem;color:#E3DDD4}
+.hero__cta{
+  display:inline-block;margin-top:1.75rem;font-family:var(--font-label);
+  text-transform:uppercase;letter-spacing:.2em;font-size:.9rem;text-decoration:none;
+  border-bottom:1px solid var(--paper);padding-bottom:.35rem;
+}
+.hero__cta::after{content:'→';display:inline-block;margin-left:.55rem;transition:transform .3s ease}
+.hero__cta:hover::after{transform:translateX(.35rem)}
+
+/* honest photo placeholders */
+.ph{
+  background:var(--ink);color:var(--paper);height:100%;width:100%;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;
+  font-family:var(--font-label);text-transform:uppercase;letter-spacing:.2em;font-size:.7rem;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px);
+}
+.ph b{display:block;font-weight:400;color:#8A857D}
+
+/* ---------- running band under the hero: what she does, big and slow ---------- */
+.strip{
+  background:var(--sand);border-bottom:1px solid var(--rule);overflow:hidden;
+  padding:clamp(1.1rem,2.2vw,1.8rem) 0;
+}
+.strip__track{display:flex;width:max-content}
+.strip__group{display:flex;align-items:center;flex-shrink:0}
+.strip__item{
+  font-family:var(--font-display);font-size:clamp(2rem,4.6vw,4.25rem);line-height:1;
+  letter-spacing:-.015em;white-space:nowrap;padding:0 clamp(1rem,2vw,1.75rem);
+}
+.strip__item:nth-child(4n+3){font-style:italic;color:var(--bronze)}
+.strip__sep{
+  font-family:var(--font-label);text-transform:uppercase;letter-spacing:.24em;
+  font-size:.68rem;color:var(--muted);white-space:nowrap;
+}
+@media (prefers-reduced-motion:no-preference){
+  .strip__track{animation:strip 55s linear infinite}
+  .strip:hover .strip__track{animation-play-state:paused}
+}
+@keyframes strip{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .strip__track{width:auto}
+  .strip__group{flex-wrap:wrap;justify-content:center;row-gap:.6rem;padding:0 var(--pad);flex-shrink:1;width:100%}
+  .strip__group + .strip__group{display:none}
+}
+
+/* ---------- how (das WIE) ---------- */
+.how{padding:clamp(3.5rem,8vw,7rem) var(--pad);border-bottom:1px solid var(--rule)}
+.how__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.how__claim h2{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.02;letter-spacing:-.02em;margin:1.25rem 0 1.5rem}
+.how__claim p{color:#3B3935;max-width:44ch}
+.how__list{list-style:none;display:grid}
+.how__list li{border-top:1px solid var(--rule);padding:1.5rem 0}
+.how__list li:last-child{border-bottom:1px solid var(--rule)}
+.how__list h3{font-family:var(--font-label);text-transform:uppercase;letter-spacing:.18em;font-size:.9rem;font-weight:500;margin-bottom:.6rem}
+.how__list p{color:#3B3935;max-width:48ch}
+
+/* ---------- services: numbered editorial list, not cards ---------- */
+.services{padding:clamp(3.5rem,8vw,7rem) var(--pad) clamp(2rem,5vw,4rem)}
+.services__head{display:grid;grid-template-columns:1fr 2fr;gap:2rem;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.services__head h2{font-family:var(--font-display);font-weight:400;font-size:clamp(2.25rem,5vw,4rem);line-height:1;letter-spacing:-.02em;max-width:16ch}
+.svc{
+  display:grid;grid-template-columns:5rem 1fr minmax(0,30ch);gap:clamp(1rem,3vw,3rem);
+  padding:clamp(1.75rem,3vw,2.5rem) 0;border-top:1px solid var(--rule);align-items:start;
+  transition:background-color .4s ease;
+}
+.svc:last-child{border-bottom:1px solid var(--rule)}
+.svc:hover{background:rgba(122,87,55,.06)}
+.svc__num{font-family:var(--font-label);font-size:.8rem;letter-spacing:.2em;color:var(--bronze);padding-top:.55rem}
+.svc h3{font-family:var(--font-display);font-weight:400;font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.05;letter-spacing:-.01em}
+.svc__meta{padding-top:.5rem}
+.svc__meta p{color:#3B3935}
+.svc__tags{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.svc__tags span{font-family:var(--font-label);text-transform:uppercase;font-size:.68rem;letter-spacing:.14em;border:1px solid var(--rule);padding:.25rem .6rem;color:var(--muted)}
+
+/* ---------- about: dark band ---------- */
+.about{background:var(--ink);color:var(--paper);padding:clamp(3.5rem,8vw,7rem) var(--pad)}
+.about__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.about .label{color:#8A857D}
+.about h2{font-family:var(--font-display);font-weight:400;font-size:clamp(2.5rem,6vw,5rem);line-height:.95;letter-spacing:-.02em;margin-top:1.25rem}
+.about h2 em{color:#CDB497}
+.about p{color:#C9C5BE;max-width:52ch;margin-top:1.5rem}
+.certs{list-style:none;margin-top:2.5rem;border-top:1px solid #2A2926}
+.certs li{
+  display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;
+  border-bottom:1px solid #2A2926;font-family:var(--font-label);
+  text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;
+}
+.certs li i{font-style:normal;color:#6E6A64}
+.about__portrait{position:relative;min-height:34rem;display:grid;align-self:stretch}
+.about__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.about__portrait figcaption{
+  position:absolute;left:0;bottom:0;background:var(--ink);padding:.7rem 1rem .5rem 0;
+  font-family:var(--font-label);text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;color:#8A857D;
+}
+
+/* ---------- facts: her own list, the human part ---------- */
+.facts{background:var(--sand);padding:clamp(3.5rem,8vw,7rem) var(--pad)}
+.facts__head{display:grid;grid-template-columns:1fr 2fr;gap:2rem;align-items:end;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.facts h2{font-family:var(--font-display);font-weight:400;font-size:clamp(2.25rem,5vw,4rem);line-height:1;letter-spacing:-.02em}
+.facts ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,5vw,5rem);counter-reset:f}
+.facts li{
+  counter-increment:f;display:grid;grid-template-columns:3rem 1fr;align-items:baseline;
+  padding:1.15rem 0;border-top:1px solid #CDBFAC;
+  font-family:var(--font-display);font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.15;
+}
+.facts li::before{content:counter(f,decimal-leading-zero);font-family:var(--font-label);font-size:.78rem;letter-spacing:.2em;color:var(--bronze)}
+.facts li small{display:block;font-family:var(--font-body);font-size:.92rem;color:#5A5249;margin-top:.35rem;line-height:1.5}
+
+/* ---------- schedule ---------- */
+.schedule{padding:clamp(3.5rem,8vw,7rem) var(--pad)}
+.schedule h2{font-family:var(--font-display);font-weight:400;font-size:clamp(2.25rem,5vw,4rem);line-height:1;letter-spacing:-.02em;margin:1.25rem 0 2.5rem}
+.course{
+  display:grid;grid-template-columns:minmax(0,9rem) 1fr minmax(0,9rem);
+  gap:clamp(.75rem,2vw,2rem);padding:1.35rem 0;border-top:1px solid var(--rule);align-items:baseline;
+}
+.course:last-of-type{border-bottom:1px solid var(--rule)}
+.course__day{font-family:var(--font-label);text-transform:uppercase;letter-spacing:.16em;font-size:.85rem}
+.course__name{font-family:var(--font-display);font-size:1.5rem;line-height:1.15}
+.course__time{font-family:var(--font-label);text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;color:var(--muted)}
+.note{margin-top:1.5rem;font-size:.9rem;color:var(--muted);max-width:60ch}
+
+/* ---------- formats: events, two big typographic panels ---------- */
+.formats{background:var(--ink);color:var(--paper);padding:clamp(3.5rem,8vw,7rem) var(--pad)}
+.formats .label{color:#8A857D}
+.formats > h2{font-family:var(--font-display);font-weight:400;font-size:clamp(2.25rem,5vw,4rem);line-height:1;letter-spacing:-.02em;margin:1.25rem 0 clamp(2rem,4vw,3.5rem)}
+.formats > h2 em{color:#CDB497}
+.formats__grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #2A2926}
+.format{padding:clamp(2rem,4vw,3rem) clamp(1.5rem,3vw,3rem) clamp(2rem,4vw,3rem) 0}
+.format + .format{border-left:1px solid #2A2926;padding-left:clamp(1.5rem,3vw,3rem)}
+.format h3{font-family:var(--font-display);font-weight:400;font-size:clamp(3rem,7vw,6.5rem);line-height:.9;letter-spacing:-.02em}
+.format h3 em{color:#CDB497}
+.format__sub{font-family:var(--font-label);text-transform:uppercase;letter-spacing:.3em;font-size:.78rem;color:#CDB497;margin-top:1rem}
+.format p{color:#C9C5BE;max-width:42ch;margin-top:1.25rem}
+.format ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.5rem}
+.format li{font-family:var(--font-label);text-transform:uppercase;font-size:.7rem;letter-spacing:.14em;border:1px solid #3A3834;padding:.25rem .6rem;color:#B5B0A8}
+.formats__note{margin-top:2rem;color:#8A857D;font-size:.9rem}
+.formats__note a{color:var(--paper)}
+
+/* ---------- claim band ---------- */
+.claim{background:var(--sand);padding:clamp(3rem,7vw,6rem) var(--pad);text-align:center;border-bottom:1px solid var(--rule)}
+.claim__type{font-family:var(--font-display);font-size:clamp(4rem,14vw,13rem);line-height:.86;letter-spacing:-.03em;margin-top:1.5rem}
+.claim__type em{font-style:italic;display:block;color:var(--bronze)}
+
+/* ---------- booking ---------- */
+.booking{padding:clamp(3.5rem,8vw,7rem) var(--pad);background:var(--paper-pure)}
+.booking__head{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(2rem,5vw,4rem);align-items:end;margin-bottom:clamp(2rem,4vw,3rem)}
+.booking h2{font-family:var(--font-display);font-weight:400;font-size:clamp(2.5rem,6vw,5rem);line-height:.95;letter-spacing:-.02em;margin-top:1.25rem}
+.booking__aside p{color:#3B3935;max-width:44ch}
+.consent{
+  border:1px solid var(--ink);padding:clamp(2rem,5vw,4rem);text-align:left;
+  display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem;
+}
+.consent p{max-width:60ch;color:#3B3935}
+.consent strong{font-weight:500}
+.btn{
+  font-family:var(--font-label);text-transform:uppercase;letter-spacing:.2em;font-size:.9rem;
+  background:none;border:1px solid var(--ink);color:var(--ink);padding:.9rem 2rem;cursor:pointer;
+  transition:background-color .35s ease,color .35s ease;
+}
+.btn:hover{background:var(--ink);color:var(--paper)}
+#widget{width:100%;min-height:46rem;border:1px solid var(--rule)}
+.widget-stub{
+  min-height:30rem;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.75rem;border:1px dashed var(--rule);text-align:center;padding:2rem;
+}
+
+/* ---------- instagram: a plain, big link ---------- */
+.insta{
+  display:grid;grid-template-columns:1fr auto;gap:1.5rem 3rem;align-items:end;
+  padding:clamp(3rem,6vw,5rem) var(--pad);border-top:1px solid var(--rule);text-decoration:none;
+  transition:background-color .4s ease;
+}
+.insta:hover{background:var(--sand)}
+.insta__handle{font-family:var(--font-display);font-size:clamp(2.4rem,7.5vw,7rem);line-height:.95;letter-spacing:-.02em;margin-top:1rem;overflow-wrap:anywhere}
+.insta__handle em{color:var(--bronze)}
+.insta p{color:#3B3935;max-width:34ch}
+.insta__go{font-family:var(--font-label);text-transform:uppercase;letter-spacing:.2em;font-size:.9rem;border-bottom:1px solid var(--ink);padding-bottom:.35rem;justify-self:start;margin-top:1rem;display:inline-block}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:#8A857D;padding:clamp(3rem,6vw,5rem) var(--pad) 2.5rem}
+.footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem;border-bottom:1px solid #2A2926}
+footer .wordmark{color:var(--paper);font-size:clamp(3rem,6vw,4.5rem)}
+footer h4{font-family:var(--font-label);text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;font-weight:500;color:var(--paper);margin-bottom:1rem}
+footer ul{list-style:none;display:grid;gap:.5rem}
+footer a{text-decoration:none;transition:color .3s ease}
+footer a:hover{color:var(--paper)}
+.footer__legal{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.75rem;font-family:var(--font-label);text-transform:uppercase;letter-spacing:.16em;font-size:.72rem}
+
+/* ---------- one motion, done once ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .hero__foot{grid-template-columns:1fr;gap:1.5rem}
+  .services__head,.about__grid,.booking__head,.how__grid,.facts__head{grid-template-columns:1fr}
+  .svc{grid-template-columns:3rem 1fr;row-gap:.75rem}
+  .svc__meta{grid-column:2}
+  .about__portrait{min-height:0;aspect-ratio:4/5}
+  .about__img{object-position:50% 35%}
+  .facts ol{grid-template-columns:1fr}
+  .course{grid-template-columns:1fr auto;row-gap:.35rem}
+  .course__name{grid-column:1/-1;order:3}
+  .formats__grid{grid-template-columns:1fr}
+  .format{padding-right:0}
+  .format + .format{border-left:0;border-top:1px solid #2A2926;padding-left:0}
+  .insta{grid-template-columns:1fr}
+  .footer__grid{grid-template-columns:1fr}
+  .nav ul{gap:1rem}
+  .nav li:not(:last-child){display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="wordmark" href="#top" aria-label="MADI – zum Seitenanfang">MADI<span>Fitness &amp; Physiotherapie</span></a>
+  <ul>
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#kurse">Kurse</a></li>
+    <li><a href="#madi">Über Madi</a></li>
+    <li><a class="nav__book" href="#buchen">Termin buchen</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="ph hero__ph">Hintergrundfoto<b>images/hero-madi.jpg · quer, mind. 2400 px breit</b></div>
+  <!-- Platzhalter aus Instagram (640 px) – durch images/hero-madi.jpg ersetzen.
+       Bildausschnitt anpassen: style="--focus: 50% 40%" (x y) -->
+  <img class="hero__bg" src="images/insta-studio-matten.jpg" alt="Kursraum im Studio mit ausgelegten Matten" style="--focus: 50% 35%" fetchpriority="high" onerror="this.remove()">
+
+  <h1 class="hero__mark">MADI<span>Fitness &amp; Physiotherapie</span></h1>
+
+  <div></div>
+
+  <div class="hero__foot">
+    <div>
+      <p class="label">Woran ich glaube</p>
+      <h2>Schmerzfrei ist<br>erst der <em>Anfang.</em></h2>
+    </div>
+    <div>
+      <p class="hero__lede">Die meisten Behandlungen hören genau dann auf, wenn es anfängt, interessant zu werden: Der Schmerz ist weg — die Ursache nicht. Ich bin überzeugt, dass dort die eigentliche Arbeit beginnt.</p>
+      <a class="hero__cta" href="#buchen">Termin buchen</a>
+    </div>
+  </div>
+</header>
+
+<section class="strip" aria-label="Angebote">
+  <div class="strip__track">
+    <div class="strip__group">
+      <span class="strip__item">Private Physiotherapie</span><span class="strip__sep">01</span>
+      <span class="strip__item">Personal Training</span><span class="strip__sep">02</span>
+      <span class="strip__item">Pilates</span><span class="strip__sep">03</span>
+      <span class="strip__item">Functional</span><span class="strip__sep">04</span>
+      <span class="strip__item">Sweaty Classes</span><span class="strip__sep">05</span>
+      <span class="strip__item">Mama &amp; Baby</span><span class="strip__sep">06</span>
+    </div>
+    <!-- second copy makes the loop seamless; hidden from screen readers -->
+    <div class="strip__group" aria-hidden="true">
+      <span class="strip__item">Private Physiotherapie</span><span class="strip__sep">01</span>
+      <span class="strip__item">Personal Training</span><span class="strip__sep">02</span>
+      <span class="strip__item">Pilates</span><span class="strip__sep">03</span>
+      <span class="strip__item">Functional</span><span class="strip__sep">04</span>
+      <span class="strip__item">Sweaty Classes</span><span class="strip__sep">05</span>
+      <span class="strip__item">Mama &amp; Baby</span><span class="strip__sep">06</span>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="how__grid">
+    <div class="how__claim">
+      <p class="label">Wie ich das mache</p>
+      <h2>Therapie und Training<br>unter <em>einem</em> Dach.</h2>
+      <p>Bei mir endet die Behandlung nicht an der Therapieliege. Wir reparieren erst, machen dann stabil, und bauen danach die Kraft auf, die dich dort hält. Ein durchgehender Weg statt drei getrennter Abschnitte.</p>
+    </div>
+    <ul class="how__list">
+      <li>
+        <h3>60 Minuten, eine Person</h3>
+        <p>Kein Zwanzig-Minuten-Takt, kein Wechsel zwischen Behandler:innen, keine Übergabe. Die Stunde gehört dir.</p>
+      </li>
+      <li>
+        <h3>Ohne Rezept</h3>
+        <p>Als Privatpraxis brauche ich keine Verordnung von dir. Du bekommst einen Termin, wenn du ihn brauchst — nicht, wenn die Kasse ihn genehmigt.</p>
+      </li>
+      <li>
+        <h3>Vom Befund bis zur Kursstunde</h3>
+        <p>Dieselbe Person kennt deinen Rücken aus der Therapie und sieht ihn später im Training wieder. Nichts geht dabei verloren.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="services" id="leistungen">
+  <div class="services__head">
+    <p class="label">Und deshalb</p>
+    <h2>Gibt es hier zufällig<br>auch <em>vier</em> Angebote.</h2>
+  </div>
+
+  <article class="svc reveal">
+    <p class="svc__num">01</p>
+    <h3>Private<br>Physiotherapie</h3>
+    <div class="svc__meta">
+      <p>Befund, manuelle Therapie und ein Trainingsplan, der zu deinem Alltag passt. Als Privatpraxis brauche ich kein Rezept von dir — du bekommst einen Termin, wenn du ihn brauchst.</p>
+      <div class="svc__tags"><span>60 Min</span><span>Selbstzahler &amp; Privat</span><span>Ohne Rezept</span></div>
+    </div>
+  </article>
+
+  <article class="svc reveal">
+    <p class="svc__num">02</p>
+    <h3>Personal<br>Training</h3>
+    <div class="svc__meta">
+      <p>Functional Training oder Pilates, eins zu eins. Wir bauen Kraft dort auf, wo dein Körper sie wirklich braucht — messbar, nicht nach Gefühl.</p>
+      <div class="svc__tags"><span>Functional</span><span>Pilates</span><span>1:1</span></div>
+    </div>
+  </article>
+
+  <article class="svc reveal">
+    <p class="svc__num">03</p>
+    <h3>Sweaty<br>Fitness Classes</h3>
+    <div class="svc__meta">
+      <p>Kleine Gruppen, ehrliches Schwitzen. Kein Spiegelsaal, keine Bro-Atmosphäre — nur Menschen, die nach der Stunde besser drauf sind als davor.</p>
+      <div class="svc__tags"><span>Kleingruppe</span><span>45 Min</span></div>
+    </div>
+  </article>
+
+  <article class="svc reveal">
+    <p class="svc__num">04</p>
+    <h3>Mama &amp;<br>Baby Fitness</h3>
+    <div class="svc__meta">
+      <p>Rückbildung und Kraft, mit Baby auf der Matte. Ich bin selbst dreifache Mama — wenn zwischendurch gestillt oder getröstet wird, ist das hier völlig normal.</p>
+      <div class="svc__tags"><span>Baby willkommen</span><span>Rückbildung</span></div>
+    </div>
+  </article>
+</section>
+
+<section class="about" id="madi">
+  <div class="about__grid">
+    <div>
+      <p class="label">Über mich</p>
+      <h2>Ich bin<br><em>Madi.</em></h2>
+      <p>35, Physio-Mudda von drei Kids, und seit über zehn Jahren zwischen Therapieliege und Trainingsfläche zu Hause. Ich habe lange in Praxen gearbeitet, in denen nach zwanzig Minuten Wärmepackung Schluss war — und danach jedes Mal dieselben Menschen mit denselben Beschwerden wiedergesehen.</p>
+      <p>Irgendwann wollte ich das nicht mehr mitmachen. Also habe ich mein eigenes Studio aufgemacht, in dem beides zusammengehört.</p>
+      <ul class="certs">
+        <li>Physiotherapeutin <i>staatl. anerkannt</i></li>
+        <li>Personaltrainerin <i>Zertifikat</i></li>
+        <li>Pilates Coach <i>Zertifikat</i></li>
+        <li>Functional Coach <i>Zertifikat</i></li>
+        <li>TRX Coach <i>Zertifikat</i></li>
+        <li>Fitdankbaby Coach <i>Zertifikat</i></li>
+        <li>Les Mills Langhantel <i>Trainerin</i></li>
+        <li>Bewegungsanalyse &amp; Rückentraining <i>Zertifikat</i></li>
+      </ul>
+    </div>
+    <figure class="about__portrait">
+      <img class="about__img" src="images/insta-madi-studio.jpg" alt="Madi sitzt lächelnd auf einer Matte in ihrem Studio">
+      <figcaption>Physio-Mudda &amp; Studio-Chefin</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="facts__head">
+    <p class="label">Das Kleingedruckte</p>
+    <h2>Was du sonst noch<br>über mich <em>wissen</em> solltest.</h2>
+  </div>
+  <ol>
+    <li class="reveal"><span>Dreifach Mama.<small>Ich weiß also, wie wenig Zeit „Zeit für sich“ manchmal ist.</small></span></li>
+    <li class="reveal"><span>Empathisch, humorvoll und ein kleines bisschen verrückt.</span></li>
+    <li class="reveal"><span>Ich quäle dich super gerne in Sportkursen.<small>Mit Liebe. Meistens.</small></span></li>
+    <li class="reveal"><span>Ich liebe Pizza &amp; Pasta.</span></li>
+    <li class="reveal"><span>Ordnungsfreak.<small>Die Hanteln liegen danach wieder da, wo sie hingehören.</small></span></li>
+    <li class="reveal"><span>Nasenspray-süchtig.<small>Niemand ist perfekt.</small></span></li>
+  </ol>
+</section>
+
+<section class="schedule" id="kurse">
+  <p class="label">Kursplan</p>
+  <h2>Diese Woche im <em>Studio.</em></h2>
+
+  <div class="course reveal">
+    <p class="course__day">Montag</p>
+    <p class="course__name">Sweaty Class</p>
+    <p class="course__time">18:00 – 18:45</p>
+  </div>
+  <div class="course reveal">
+    <p class="course__day">Dienstag</p>
+    <p class="course__name">Mama &amp; Baby Fitness</p>
+    <p class="course__time">10:00 – 11:00</p>
+  </div>
+  <div class="course reveal">
+    <p class="course__day">Mittwoch</p>
+    <p class="course__name">Pilates Basics</p>
+    <p class="course__time">19:00 – 20:00</p>
+  </div>
+  <div class="course reveal">
+    <p class="course__day">Freitag</p>
+    <p class="course__name">Functional Strength</p>
+    <p class="course__time">17:00 – 18:00</p>
+  </div>
+
+  <p class="note">Kurszeiten als Überblick. Wie viele Plätze gerade frei sind, siehst du <a href="#buchen" style="color:inherit">bei der Buchung</a> — dort steht immer der aktuelle Stand.</p>
+</section>
+
+<section class="formats">
+  <p class="label">Events &amp; Specials</p>
+  <h2>Manchmal wird's<br>auch <em>laut.</em></h2>
+  <div class="formats__grid">
+    <article class="format">
+      <h3>Pilates<br><em>Rave</em></h3>
+      <p class="format__sub">Pilates · Beats · Aperol</p>
+      <p>Pilates bei gedimmtem Licht, mit Live-DJ und einem Aperol danach. Ein Abend, an dem sich Training eher wie Ausgehen anfühlt.</p>
+      <ul><li>Pilates Flow</li><li>Live-DJ</li><li>Aperol &amp; Drinks</li><li>Community</li></ul>
+    </article>
+    <article class="format">
+      <h3>Hybrid<br><em>X</em></h3>
+      <p class="format__sub">Build under pressure</p>
+      <p>Zehn Einheiten, die dich an deine Grenze bringen — und ein Stück darüber. Für alle, die wissen wollen, was in ihnen steckt.</p>
+      <ul><li>Functional</li><li>Calisthenics</li><li>TRX</li><li>Hyrox</li><li>HIIT</li></ul>
+    </article>
+  </div>
+  <p class="formats__note">Die nächsten Termine kündige ich zuerst auf <a href="https://www.instagram.com/madi_movephysio/" target="_blank" rel="noopener">Instagram</a> an.</p>
+</section>
+
+<section class="claim">
+  <p class="label">Das Ziel</p>
+  <p class="claim__type">The new<em>me.</em></p>
+</section>
+
+<section class="booking" id="buchen">
+  <div class="booking__head">
+    <div>
+      <p class="label">Termin</p>
+      <h2>Buch dir<br>deine <em>Zeit.</em></h2>
+    </div>
+    <div class="booking__aside">
+      <p>Freie Termine siehst du hier in Echtzeit. Du wählst deinen Slot, bekommst die Bestätigung sofort per E-Mail und eine Erinnerung am Tag davor. Absagen kannst du bis 24 Stunden vorher selbst.</p>
+    </div>
+  </div>
+
+  <div class="consent" id="consent">
+    <p class="label">Externer Dienst</p>
+    <p>Die Terminbuchung läuft über <strong>SuperSaaS</strong>. Wenn du sie lädst, wird eine Verbindung zu deren Servern aufgebaut und deine IP-Adresse übertragen. Erst dann werden Daten verarbeitet — vorher passiert nichts.</p>
+    <button class="btn" id="load-widget">Buchungskalender laden</button>
+  </div>
+
+  <div id="widget-slot" hidden>
+    <div class="widget-stub">
+      <p class="label">Platzhalter</p>
+      <p>Hier wird der SuperSaaS-Kalender eingebettet,<br>sobald das Konto eingerichtet ist.</p>
+    </div>
+  </div>
+</section>
+
+<a class="insta" href="https://www.instagram.com/madi_movephysio/" target="_blank" rel="noopener">
+  <div>
+    <p class="label">Alltag zwischen Liege und Langhantel</p>
+    <p class="insta__handle">@madi_<em>movephysio</em></p>
+  </div>
+  <div>
+    <p>Übungen, Studio-News, Events — und gelegentlich ein Meme über das Physio-Leben.</p>
+    <span class="insta__go">Auf Instagram folgen →</span>
+  </div>
+</a>
+
+<footer>
+  <div class="footer__grid">
+    <div>
+      <p class="wordmark">MADI<span>Fitness &amp; Physiotherapie</span></p>
+      <p style="margin-top:1.25rem;max-width:32ch">Private Physiotherapie, Personaltraining und Kurse.</p>
+    </div>
+    <div>
+      <h4>Studio</h4>
+      <ul>
+        <li>[Straße Hausnummer]</li>
+        <li>[PLZ Stadt]</li>
+        <li><a href="tel:">[Telefonnummer]</a></li>
+        <li><a href="mailto:">[E-Mail]</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Mehr</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/madi_movephysio/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="#buchen">Termin buchen</a></li>
+        <li><a href="/impressum">Impressum</a></li>
+        <li><a href="/datenschutz">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__legal">
+    <span>© 2026 MADI</span>
+    <span>The new me</span>
+  </div>
+</footer>
+
+<script>
+// one motion, done once
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// two-click consent: nothing external loads before the user agrees
+document.getElementById('load-widget').addEventListener('click', () => {
+  document.getElementById('consent').hidden = true;
+  document.getElementById('widget-slot').hidden = false;
+  // later: inject the SuperSaaS iframe here
+  // const f = document.createElement('iframe');
+  // f.id = 'widget'; f.src = 'https://www.supersaas.de/schedule/<konto>/<kalender>';
+  // f.title = 'Terminbuchung'; f.loading = 'lazy';
+  // document.getElementById('widget-slot').replaceChildren(f);
+});
+</script>
+</body>
+</html>
