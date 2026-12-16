@@ -326,10 +326,10 @@ footer a:hover{color:var(--paper)}
   .hero{
     grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
     min-height:min(calc(100svh - 5.5rem),44rem);
-    background:var(--paper);color:var(--ink);border-bottom:1px solid var(--rule);
+    background:var(--paper);color:var(--ink);border-bottom:1px solid var(--rule);padding-right:var(--pad);
   }
   .hero::after{display:none}
-  .hero__bg,.hero__ph{position:relative;inset:auto;z-index:0;grid-column:2;grid-row:1 / -1;height:100%}
+  .hero__bg,.hero__ph{position:relative;inset:auto;z-index:0;grid-column:2;grid-row:1 / -1;height:auto;align-self:stretch;margin:clamp(2rem,3.5vw,3rem) 0;min-height:0}
   .hero__mark{
     grid-column:1;font-size:clamp(5.5rem,9.5vw,9rem);line-height:.85;letter-spacing:.08em;
     padding:clamp(2.5rem,5vw,4rem) 3rem 0 var(--pad);margin:0 0 clamp(2rem,3.5vw,3rem);
@@ -354,7 +354,7 @@ footer a:hover{color:var(--paper)}
   .hero__inset{
     display:block;grid-column:2;grid-row:3;align-self:end;justify-self:start;
     position:relative;z-index:1;width:clamp(9.5rem,13vw,12.5rem);
-    margin:0 0 clamp(2.5rem,4vw,3.5rem) clamp(-7rem,-6vw,-4.5rem);
+    margin:0 0 clamp(4rem,6vw,5.5rem) clamp(-7rem,-6vw,-4.5rem);
     background:var(--paper);padding:.5rem .5rem 0;box-shadow:0 0 0 1px var(--rule);
   }
   .hero__inset img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
